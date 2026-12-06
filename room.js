@@ -84,7 +84,17 @@ function show(kind,index) {
       const message=node('h2','Nhìn sang trái nè');
       message.id='title';
       message.tabIndex=-1;
-      body.replaceChildren(message);
+      const finale=node('div');
+      finale.className='gift-finale';
+      const flower=node('img');
+      flower.src='assets/gift-tulip.svg';
+      flower.alt='';
+      const arrow=node('img');
+      arrow.src='assets/gift-left.svg';
+      arrow.alt='';
+      arrow.className='gift-left';
+      finale.append(flower,message,arrow);
+      body.replaceChildren(finale);
       panel.scrollTop=0;
       message.focus({preventScroll:true});
     };
