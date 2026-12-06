@@ -802,14 +802,17 @@ function build(T) {
   const dust=new T.Points(dustGeometry,new T.PointsMaterial({color:0xffcfb3,map:new T.CanvasTexture(dot),size:.13,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));
   dust.frustumCulled=false;room.add(dust);
 
-  const fingerScreen=matchMedia('(pointer: coarse)');
+  const coarsePointer=matchMedia('(any-pointer: coarse)');
+  const fingerScreen=()=>coarsePointer.matches||(navigator.maxTouchPoints>0&&matchMedia('(any-hover: none)').matches);
   let width=1,height=1,yaw=0,pitch=0,zoom=1,drag,ignoreClick=0;
   const eye=new T.Vector3(),look=new T.Vector3(),goalEye=new T.Vector3(),goalLook=new T.Vector3();
   const vector=new T.Vector3(), projected=new T.Vector3();
   let last=0;
   function resize(){
     width=Math.max(1,host.clientWidth);height=Math.max(1,host.clientHeight);
-    camera.aspect=width/height;camera.fov=width/height<.8?50:40;camera.updateProjectionMatrix();
+    camera.aspect=width/height;
+    camera.fov=fingerScreen()?(camera.aspect<.8?47:34):(camera.aspect<.8?50:40);
+    camera.updateProjectionMatrix();
     renderer.setSize(width,height);
   }
   function aim(now){
@@ -817,18 +820,18 @@ function build(T) {
     const vFov=camera.fov*Math.PI/180;
     const tangent=Math.tan(vFov/2)*camera.aspect;
     if(phase==='lit'||phase==='staging'){
-      const touchDistance=portrait?Math.max(6.85,2.65/tangent+.25):Math.max(7.95,3.40/tangent+.25);
-      const radius=Math.min(roomShell.front-.5,(fingerScreen.matches?touchDistance:Math.max(9.6,4.3/tangent+.22))*zoom);
+      const touchDistance=portrait?Math.max(6.1,1.90/tangent+.25):Math.max(7.35,3.25/tangent+.25);
+      const radius=Math.min(roomShell.front-.5,(fingerScreen()?touchDistance:Math.max(9.6,4.3/tangent+.22))*zoom);
       const age=Math.max(0,(now-reveal)/1000);
-      const glide=reduce||phase==='staging'||fingerScreen.matches?0:.10*Math.sin(age*.64);
+      const glide=reduce||phase==='staging'||fingerScreen()?0:.10*Math.sin(age*.64);
       const turnLimit=Math.asin(Math.min(.99,(roomShell.halfWidth-.48)/radius));
       const a=T.MathUtils.clamp(yaw+glide+(portrait?.025:.092),-turnLimit,turnLimit);
-      goalLook.set(-.05,fingerScreen.matches?(portrait?2.52:2.61):(portrait?2.46:2.53),-.27);
+      goalLook.set(-.05,fingerScreen()?(portrait?2.52:2.61):(portrait?2.46:2.53),-.27);
       const viewHeight=T.MathUtils.clamp((portrait?4.12:4.48)+pitch*radius,1.8,roomShell.ceiling-.49);
       goalEye.set(Math.sin(a)*radius,viewHeight,Math.cos(a)*radius);
     } else {
       goalLook.set(0,2.07,.25);
-      goalEye.set(0,3.21,Math.max(4.54,1.16/tangent+.46));
+      goalEye.set(0,3.21,Math.max(fingerScreen()?4.12:4.54,1.16/tangent+.46));
     }
   }
   function stop(e){
@@ -865,7 +868,7 @@ function build(T) {
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,originX:e.clientX,originY:e.clientY,time:now});
     lastTouch=now;
     velocityX=velocityY=0;
-    if(fingers.size===1){touchMoved=false;return}
+    if(fingers.size===1){touchMoved=false;ignoreClick=0;return}
     touchMoved=true;
     pinch={zoom,gap:Math.max(12,touchGap())};
     for(const id of fingers.keys())host.setPointerCapture(id);
