@@ -1,0 +1,9 @@
+{
+  "name": "Phòng sinh nhật của Mừng",
+  "short_name": "Sinh nhật Mừng",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#140e18",
+  "theme_color": "#371f2f"
+}
