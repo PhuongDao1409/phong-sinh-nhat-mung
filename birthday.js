@@ -17,7 +17,8 @@ const birthday = {
       "Anh muốn sau này hai đứa mình vẫn sẽ có thật nhiều bức ảnh, thật nhiều chuyến đi và thật nhiều kỉ niệm đẹp. Để mỗi lần nhìn lại, mình đều cảm thấy thật may mắn vì ngày ấy đã gặp được nhau và lựa chọn yêu nhau.",
       "Anh không mong tình yêu của hai đứa phải quá đỗi hoàn hảo, anh chỉ mong dù thời gian có trôi qua bao lâu, hai đứa vẫn dành cho nhau sự yêu thương, sự dịu dàng và vẫn háo hức mỗi khi được gặp nhau.",
       "Mình cứ bình yên mà yêu nhau, cùng nhau trưởng thành, cùng nhau tốt lên và thương nhau thật lâu nhé, bé yêu của anh.",
-      "Yêu em của anh nhiều, nhiều, nhiều lắmmmm! ❤️"
+      "Yêu em của anh nhiều, nhiều, nhiều lắmmmm! ❤️",
+      "(Trên đây là những dòng chữ anh đã chuẩn bị từ trước khi biến cố xảy ra, nên vẫn còn chứa đựng rất nhiều niềm vui, tình yêu và hi vọng về tương lai của hai đứa. Anh muốn giữ nguyên những dòng chữ ấy, bởi đó là những cảm xúc chân thành nhất của anh tại thời điểm đó.)"
     ],
     signature: 'Nhím',
     signatureImage: 'assets/chu-ky-net-muc.png'

@@ -10,6 +10,7 @@ function node(tag, value) {
 }
 
 let letterTimer=0;
+let tableLetterUnlocked=false;
 function typeLetter(signature,skip,letter=birthday.letter,onFinish=()=>{}){
   const lines=letter.paragraphs.filter(line=>line.trim());
   const split=typeof Intl.Segmenter==='function'?new Intl.Segmenter('vi',{granularity:'grapheme'}):null;
@@ -81,7 +82,7 @@ function show(kind,index) {
     reveal.hidden=true;
     reveal.onclick=()=>{
       body.className='gift-result';
-      const message=node('h2','Nhìn sang trái nè');
+      const message=node('h2','Em mở bức thư trên bàn nhé');
       message.id='title';
       message.tabIndex=-1;
       const finale=node('div');
@@ -89,17 +90,14 @@ function show(kind,index) {
       const flower=node('img');
       flower.src='assets/gift-tulip.svg';
       flower.alt='';
-      const arrow=node('img');
-      arrow.src='assets/gift-left.svg';
-      arrow.alt='';
-      arrow.className='gift-left';
-      finale.append(flower,message,arrow);
+      finale.append(flower,message);
       body.replaceChildren(finale);
       panel.scrollTop=0;
       message.focus({preventScroll:true});
     };
     body.append(title);
     panel.showModal();
+    tableLetterUnlocked=true;
     typeLetter(signature,skip,letter,()=>{
       reveal.hidden=false;
     });
@@ -682,8 +680,18 @@ function build(T) {
   paper.visible=false;
   let letterStart=null;
   let letterOpen=false;
+  let noticeTimer;
   function showLetter(){
     if(panel.open||letterStart!==null)return;
+    const hint=$('hint');
+    clearTimeout(noticeTimer);
+    if(!tableLetterUnlocked){
+      hint.textContent='Em mở thư trong hộp quà trước nhé';
+      hint.hidden=false;
+      noticeTimer=setTimeout(()=>{hint.hidden=true},3000);
+      return;
+    }
+    hint.hidden=true;
     resetEnvelope();
     if(reduce){show('letter');return}
     letterStart=performance.now();
