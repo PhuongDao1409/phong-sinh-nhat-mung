@@ -8,10 +8,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Căn phòng sinh nhật của Mừng</title>
-<link rel="stylesheet" href="room.css?v=14">
+<link rel="stylesheet" href="room.css?v=16">
 <script src="three.min.js" defer></script>
 <script src="birthday.js?v=9" charset="utf-8" defer></script>
-<script src="room.js?v=15" charset="utf-8" defer></script>
+<script src="room.js?v=16" charset="utf-8" defer></script>
 </head>
 <body>
 <main id="room" aria-label="Căn phòng sinh nhật 3D">
@@ -29,6 +29,10 @@
 <dialog id="panel" aria-labelledby="title">
   <button id="close" type="button" aria-label="Đóng">×</button>
   <div id="body"></div>
+</dialog>
+<dialog id="letter-notice" aria-labelledby="letter-notice-title">
+  <form method="dialog"><button class="notice-close" aria-label="Đóng thông báo">×</button></form>
+  <h2 id="letter-notice-title">Em mở thư trong hộp quà trước nhé</h2>
 </dialog>
 </body>
 </html>

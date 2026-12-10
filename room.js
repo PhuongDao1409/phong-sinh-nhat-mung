@@ -680,18 +680,18 @@ function build(T) {
   paper.visible=false;
   let letterStart=null;
   let letterOpen=false;
+  const letterNotice=$('letter-notice');
   let noticeTimer;
+  letterNotice.addEventListener('close',()=>clearTimeout(noticeTimer));
   function showLetter(){
     if(panel.open||letterStart!==null)return;
-    const hint=$('hint');
-    clearTimeout(noticeTimer);
     if(!tableLetterUnlocked){
-      hint.textContent='Em mở thư trong hộp quà trước nhé';
-      hint.hidden=false;
-      noticeTimer=setTimeout(()=>{hint.hidden=true},3000);
+      if(!letterNotice.open){
+        letterNotice.showModal();
+        noticeTimer=setTimeout(()=>letterNotice.close(),4000);
+      }
       return;
     }
-    hint.hidden=true;
     resetEnvelope();
     if(reduce){show('letter');return}
     letterStart=performance.now();

@@ -51,3 +51,9 @@
 #body .gift-finale .gift-left{display:block;width:52px;height:17px;color:#f3c895;animation:finale-point 1.9s .35s ease-in-out infinite}
 @keyframes finale-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes finale-point{0%,100%{transform:translateX(0);opacity:.75}50%{transform:translateX(-8px);opacity:1}}
+
+#letter-notice{position:fixed;width:min(88vw,430px);margin:auto;box-sizing:border-box;padding:47px 24px 32px;border:1px solid #e6b886;border-radius:15px;background:linear-gradient(145deg,#fff5e8,#f9dfdf);color:#632b47;text-align:center;box-shadow:0 16px 54px #1408168c}
+#letter-notice::backdrop{background:#21101b9c}
+#letter-notice-title{margin:0;font-size:clamp(1.25rem,5vw,1.75rem);line-height:1.45}
+.notice-close{position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;background:transparent;color:inherit;font-size:1.65rem;cursor:pointer}
+.notice-close:focus-visible{outline:2px solid #632b47;border-radius:8px}
