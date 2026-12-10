@@ -839,7 +839,7 @@ function build(T) {
     const tangent=Math.tan(vFov/2)*camera.aspect;
     if(phase==='lit'||phase==='staging'){
       const touchDistance=portrait?Math.max(6.1,1.90/tangent+.25):Math.max(7.35,3.25/tangent+.25);
-      const radius=Math.min(roomShell.front-.5,(fingerScreen()?touchDistance:Math.max(9.6,4.3/tangent+.22))*zoom);
+      const radius=Math.min(roomShell.front-.5,(fingerScreen()?touchDistance:Math.max(9.6,4.3/tangent+.22))*zoom*1.04);
       const age=Math.max(0,(now-reveal)/1000);
       const glide=reduce||phase==='staging'||fingerScreen()?0:.10*Math.sin(age*.64);
       const turnLimit=Math.asin(Math.min(.99,(roomShell.halfWidth-.48)/radius));
