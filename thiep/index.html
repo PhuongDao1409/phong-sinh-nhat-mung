@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head><base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8edef">
+<title>Thiệp sinh nhật của Mừng</title>
+<link rel="stylesheet" href="card.css">
+<script src="birthday.js?v=9" defer></script>
+<script src="card.js" defer></script>
+</head>
+<body>
+<main class="stage">
+  <section id="lock" class="scene sheet split">
+    <figure><img src="assets/nhim-tulip.svg" alt="Nhím ôm tulip" width="420" height="420"></figure>
+    <form id="unlock">
+      <h1>Gửi Mừng.</h1>
+      <label for="pin">Nhập ngày sinh của em</label>
+      <input id="pin" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Ngày · Tháng · Năm" required>
+      <div id="keys" class="keys" aria-label="Bàn phím số"></div>
+      <p id="error" role="status"></p>
+      <button class="action" type="submit">Mở thiệp</button>
+    </form>
+  </section>
+  <section id="intro" class="scene center" hidden>
+    <h2 id="line"></h2>
+    <button id="next" class="action">Chạm để tiếp tục</button>
+  </section>
+  <section id="cake" class="scene center" hidden>
+    <h2>Happy Birthday, Mừng.</h2>
+    <div class="cake" aria-hidden="true"><span>19</span><i></i><b></b></div>
+    <button id="read" class="action">Mở thư</button>
+  </section>
+  <section id="letter" class="scene sheet split" hidden>
+    <figure class="letter-photo"><img id="portrait" alt=""><img class="mascot" src="assets/nhim-tulip.svg" alt=""></figure>
+    <article>
+      <h2 id="letter-title"></h2>
+      <div id="words"></div>
+      <img id="signature" alt="Chữ ký của Nhím" hidden>
+      <button id="skip" class="subtle">Hiện hết thư</button>
+      <button id="gift" class="action" hidden>Quà của em</button>
+    </article>
+  </section>
+  <section id="album" class="scene album" hidden>
+    <header><h2>Dành riêng cho em.</h2><p>Kéo để xoay · Chạm ảnh để xem</p></header>
+    <div id="space" aria-label="Album 3D" tabindex="0"></div>
+    <button id="back" class="action">Đọc lại lá thư</button>
+  </section>
+</main>
+<dialog id="memory" aria-labelledby="memory-title">
+  <form method="dialog"><button class="close" aria-label="Đóng ảnh">×</button></form>
+  <div class="split"><figure><img id="memory-image" alt=""></figure><article><h2 id="memory-title"></h2><p id="memory-text"></p></article></div>
+</dialog>
+</body>
+</html>
