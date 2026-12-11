@@ -1,0 +1,175 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const input=$('pin');
+const intro=['Hôm nay là sinh nhật của em…','Anh có một món quà nhỏ dành cho em.'];
+let current='lock',line=0,typing=0,letterReady=false;
+function scene(id,focus){
+  current=id;
+  for(const part of document.querySelectorAll('.scene'))part.hidden=part.id!==id;
+  window.scrollTo(0,0);
+  if(focus)$(focus).focus({preventScroll:true});
+}
+for(const key of ['1','2','3','4','5','6','7','8','9','Xóa','0','⌫']){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=key;
+  if(key==='⌫')button.setAttribute('aria-label','Xóa chữ số cuối');
+  button.onclick=()=>{
+    if(key==='Xóa')input.value='';
+    else if(key==='⌫')input.value=input.value.slice(0,-1);
+    else if(input.value.length<8)input.value+=key;
+    $('error').textContent='';
+  };
+  $('keys').append(button);
+}
+input.oninput=()=>{
+  input.value=input.value.replace(/[^0-9]/g,'').slice(0,8);
+  $('error').textContent='';
+};
+$('unlock').onsubmit=event=>{
+  event.preventDefault();
+  if(input.value!=='14122007'){
+    $('error').textContent='Ngày sinh chưa đúng. Em thử lại nhé.';
+    return;
+  }
+  $('line').textContent=intro[0];
+  scene('intro','next');
+};
+$('next').onclick=()=>{
+  if(++line===intro.length){scene('cake','read');return}
+  $('line').textContent=intro[line];
+};
+const peach=birthday.wallPhotos[0]||birthday.photos[0];
+$('portrait').src=peach.src;
+$('portrait').alt=peach.alt;
+$('letter-title').textContent=birthday.letter.title;
+$('signature').src=birthday.letter.signatureImage;
+const lines=birthday.letter.paragraphs;
+function finishLetter(){
+  clearTimeout(typing);
+  letterReady=true;
+  $('words').replaceChildren(...lines.map(value=>paragraph(value)));
+  $('signature').hidden=false;
+  $('skip').hidden=true;
+  $('gift').hidden=false;
+}
+function paragraph(value){
+  const p=document.createElement('p');
+  p.textContent=value;
+  return p;
+}
+function readLetter(){
+  scene('letter',letterReady?'gift':'skip');
+  if(letterReady)return;
+  if(reduce){finishLetter();return}
+  const splitter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('vi',{granularity:'grapheme'}):null;
+  const letters=lines.map(value=>splitter?Array.from(splitter.segment(value),item=>item.segment):Array.from(value));
+  const nodes=lines.map(()=>paragraph(''));
+  $('words').replaceChildren(...nodes);
+  let row=0,col=0;
+  function step(){
+    if(current!=='letter')return;
+    for(let i=0;i<4&&row<letters.length;i++){
+      if(col>=letters[row].length){row++;col=0;continue}
+      nodes[row].textContent+=letters[row][col++];
+    }
+    if(row===letters.length)finishLetter();
+    else typing=setTimeout(step,16);
+  }
+  typing=setTimeout(step,260);
+}
+$('read').onclick=readLetter;
+$('skip').onclick=finishLetter;
+$('back').onclick=readLetter;
+
+const dialog=$('memory'),space=$('space'),items=[];
+const wishes=['Chúc em tuổi mới bình an','Cảm ơn em vì những kỉ niệm','Mong em luôn vui vẻ','Happy Birthday, Nguyễn Mừng','Một nhành tulip dành cho em','147 ngày, cảm ơn em'];
+const memories=[...birthday.photos,...birthday.wallPhotos];
+let yaw=0,pitch=0,drag=null,ignoreUntil=0,frame=0,start=0;
+function addItem(content,index,photo){
+  const wrap=document.createElement('div');
+  wrap.className='orbit';
+  wrap.append(content);
+  space.append(wrap);
+  items.push({wrap,index,photo});
+}
+memories.forEach((photo,index)=>{
+  const button=document.createElement('button');
+  const img=document.createElement('img');
+  button.type='button';
+  button.setAttribute('aria-label','Mở ảnh '+(index+1));
+  img.src=photo.src;
+  img.alt=photo.alt;
+  img.draggable=false;
+  button.append(img);
+  button.onclick=event=>{
+    if(event.detail&&performance.now()<ignoreUntil)return;
+    $('memory-image').src=photo.src;
+    $('memory-image').alt=photo.alt;
+    $('memory-title').textContent=photo.title;
+    $('memory-text').textContent=photo.text;
+    dialog.showModal();
+  };
+  addItem(button,index,true);
+});
+wishes.forEach((wish,index)=>{
+  const span=document.createElement('span');
+  span.className='wish';
+  span.textContent=wish;
+  addItem(span,index,false);
+});
+function render(now){
+  if(current!=='album')return;
+  const w=space.clientWidth,h=space.clientHeight;
+  const t=reduce?0:(now-start)/1000;
+  const spread=Math.min(w*.39,h*.7,390);
+  const depth=Math.min(w*.24,190);
+  const f=Math.max(w*.8,360);
+  space.style.setProperty('--photo-size',Math.min(104,Math.max(56,w*.16))+'px');
+  space.style.setProperty('--wish-size',Math.min(27,Math.max(15,w*.033))+'px');
+  for(const {wrap,index,photo} of items){
+    const a=index*2.39996+yaw+(photo?.2:1.2)+t*.06;
+    const z=Math.cos(a)*depth;
+    const band=reduce?((index*37)%89)/100+.05:((index*.137+(photo?0:.052)+t/(photo?24:29))%1);
+    const scale=1/(1-z/f);
+    const x=w/2+Math.sin(a)*spread*scale;
+    const y=h*(.05+band*.90)-z*Math.sin(pitch);
+    wrap.style.zIndex=String(Math.round(250+z)+(photo?10:-20));
+    wrap.style.opacity=reduce?'1':String(Math.max(.08,Math.min(1,band*11,(1-band)*11)));
+    wrap.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+scale+')';
+  }
+  frame=requestAnimationFrame(render);
+}
+$('gift').onclick=()=>{
+  scene('album','space');
+  cancelAnimationFrame(frame);
+  start=performance.now();
+  render(start);
+};
+space.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary||event.button!==0)return;
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,yaw,pitch,moved:false};
+});
+space.addEventListener('pointermove',event=>{
+  if(drag?.id!==event.pointerId)return;
+  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<7)return;
+  if(!drag.moved){drag.moved=true;space.setPointerCapture(event.pointerId)}
+  yaw=drag.yaw+dx*.009;
+  pitch=Math.max(-.60,Math.min(.60,drag.pitch+dy*.006));
+});
+function stop(event){
+  if(drag?.id!==event.pointerId)return;
+  if(drag.moved)ignoreUntil=performance.now()+320;
+  drag=null;
+}
+for(const event of ['pointerup','pointercancel','lostpointercapture','pointerleave'])space.addEventListener(event,stop);
+space.addEventListener('keydown',event=>{
+  if(event.target!==space)return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();
+    yaw+=event.key==='ArrowLeft'?-.28:.28;
+  }
+});
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});

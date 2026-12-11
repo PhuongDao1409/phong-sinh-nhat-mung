@@ -3,36 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#371f2f">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Căn phòng sinh nhật của Mừng</title>
-<link rel="stylesheet" href="room.css?v=16">
-<script src="three.min.js" defer></script>
-<script src="birthday.js?v=9" charset="utf-8" defer></script>
-<script src="room.js?v=17" charset="utf-8" defer></script>
+<meta name="theme-color" content="#f8edef">
+<title>Thiệp sinh nhật của Mừng</title>
+<link rel="stylesheet" href="card.css">
+<script src="birthday.js?v=9" defer></script>
+<script src="card.js" defer></script>
 </head>
 <body>
-<main id="room" aria-label="Căn phòng sinh nhật 3D">
-  <div id="objects"></div>
-  <div id="reveal-curtain" aria-hidden="true"></div>
-  <button id="sound" aria-label="Bật nhạc" aria-pressed="false" hidden>♫</button>
-  <p id="hint" role="status" hidden>Chạm vào từng ngọn nến</p>
-  <div id="entry">
-    <button id="door" type="button" aria-label="Mở hai cánh cửa">
-      <span class="leaf left"></span><span class="leaf right"></span>
-      <span class="note">Mở cửa đi bé <span>♡</span></span>
-    </button>
-  </div>
+<main class="stage">
+  <section id="lock" class="scene sheet split">
+    <figure><img src="assets/nhim-tulip.svg" alt="Nhím ôm tulip" width="420" height="420"></figure>
+    <form id="unlock">
+      <h1>Gửi Mừng.</h1>
+      <label for="pin">Nhập ngày sinh của em</label>
+      <input id="pin" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Ngày · Tháng · Năm" required>
+      <div id="keys" class="keys" aria-label="Bàn phím số"></div>
+      <p id="error" role="status"></p>
+      <button class="action" type="submit">Mở thiệp</button>
+    </form>
+  </section>
+  <section id="intro" class="scene center" hidden>
+    <h2 id="line"></h2>
+    <button id="next" class="action">Chạm để tiếp tục</button>
+  </section>
+  <section id="cake" class="scene center" hidden>
+    <h2>Happy Birthday, Mừng.</h2>
+    <div class="cake" aria-hidden="true"><span>19</span><i></i><b></b></div>
+    <button id="read" class="action">Mở thư</button>
+  </section>
+  <section id="letter" class="scene sheet split" hidden>
+    <figure class="letter-photo"><img id="portrait" alt=""><img class="mascot" src="assets/nhim-tulip.svg" alt=""></figure>
+    <article>
+      <h2 id="letter-title"></h2>
+      <div id="words"></div>
+      <img id="signature" alt="Chữ ký của Nhím" hidden>
+      <button id="skip" class="subtle">Hiện hết thư</button>
+      <button id="gift" class="action" hidden>Quà của em</button>
+    </article>
+  </section>
+  <section id="album" class="scene album" hidden>
+    <header><h2>Dành riêng cho em.</h2><p>Kéo để xoay · Chạm ảnh để xem</p></header>
+    <div id="space" aria-label="Album 3D" tabindex="0"></div>
+    <button id="back" class="action">Đọc lại lá thư</button>
+  </section>
 </main>
-<dialog id="panel" aria-labelledby="title">
-  <button id="close" type="button" aria-label="Đóng">×</button>
-  <div id="body"></div>
-</dialog>
-<dialog id="letter-notice" aria-labelledby="letter-notice-title">
-  <form method="dialog"><button class="notice-close" aria-label="Đóng thông báo">×</button></form>
-  <h2 id="letter-notice-title">Em mở thư trong hộp quà trước nhé</h2>
+<dialog id="memory" aria-labelledby="memory-title">
+  <form method="dialog"><button class="close" aria-label="Đóng ảnh">×</button></form>
+  <div class="split"><figure><img id="memory-image" alt=""></figure><article><h2 id="memory-title"></h2><p id="memory-text"></p></article></div>
 </dialog>
 </body>
 </html>
