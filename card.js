@@ -40,9 +40,8 @@ $('next').onclick=()=>{
   if(++line===intro.length){scene('cake','read');return}
   $('line').textContent=intro[line];
 };
-const peach=birthday.wallPhotos[0]||birthday.photos[0];
-$('portrait').src=peach.src;
-$('portrait').alt=peach.alt;
+$('portrait').src='assets/thiep/anh-ben-thu.jpg';
+$('portrait').alt='Hai đứa bên nhau trên ghế băng';
 const cardLetter={
   title:'Gửi em bé yêu của anh! ❤️',
   paragraphs:[
