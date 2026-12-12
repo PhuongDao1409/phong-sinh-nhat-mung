@@ -103,7 +103,7 @@ $('skip').onclick=finishLetter;
 $('back').onclick=readLetter;
 
 const dialog=$('memory'),space=$('space'),items=[];
-const wishes=['Chúc em tuổi mới bình an','Cảm ơn em vì những kỉ niệm','Mong em luôn vui vẻ','Happy Birthday, Nguyễn Mừng','Một nhành tulip dành cho em','147 ngày, cảm ơn em'];
+const wishes=['Chúc em tuổi mới bình an','Cảm ơn em vì những kỉ niệm','Mong em luôn vui vẻ','Happy Birthday, Nguyễn Mừng','Một nhành tulip dành cho em'];
 const extraMemories=[
   {
     "src": "assets/thiep/anh-09.jpg",
@@ -245,7 +245,8 @@ function render(now){
   if(current!=='album')return;
   const w=space.clientWidth,h=space.clientHeight;
   const t=reduce?0:(now-start)/1000;
-  space.style.setProperty('--photo-size',Math.min(100,Math.max(60,w*.095))+'px');
+  const photoSize=w<600?Math.min(124,Math.max(96,w*.27)):Math.min(190,Math.max(140,w*.145));
+  space.style.setProperty('--photo-size',photoSize+'px');
   space.style.setProperty('--wish-size',Math.min(20,Math.max(14,w*.018))+'px');
   for(const item of items){
     const {wrap,photo,heart,rain}=item;
@@ -259,20 +260,27 @@ function render(now){
     wrap.style.visibility='visible';
     const band=age/rain.duration;
     const lane=((rain.x+yaw*.06)%1+1)%1;
-    const x=50+lane*Math.max(1,w-100)+Math.sin(age*.4+rain.phase)*rain.sway;
-    const y=-110+band*(h+220)+(reduce?0:pitch*50);
+    const wave=reduce?0:Math.sin(age*rain.frequency+rain.phase);
+    const margin=photo?photoSize*.6+12:30;
+    const x=margin+lane*Math.max(1,w-margin*2)+wave*rain.sway;
+    const edge=photoSize*.85+30;
+    const y=-edge+band*(h+edge*2)+(reduce?0:pitch*50);
+    const tilt=rain.angle+(photo?wave*5:0);
+    const turn=photo?wave*9:0;
+    const scale=rain.scale*(heart&&!reduce?1+Math.sin(age*2+rain.phase)*.09:1);
     wrap.style.zIndex=heart?'0':photo?'2':'1';
     wrap.style.opacity=String(Math.min(heart?.55:1,band*14,(1-band)*10));
-    wrap.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+rain.scale+') rotate('+rain.angle+'deg)';
+    wrap.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) perspective(800px) rotateY('+turn+'deg) rotate('+tilt+'deg) scale('+scale+')';
   }
   frame=requestAnimationFrame(render);
 }
 function resetDrop(item,at){
   item.rain={
-    at,duration:item.heart?10+Math.random()*12:16+Math.random()*12,
-    x:Math.random(),phase:Math.random()*Math.PI*2,sway:reduce?0:3+Math.random()*10,
-    scale:item.heart?.5+Math.random()*.65:.78+Math.random()*.24,
-    angle:item.photo?(Math.random()-.5)*14:0
+    at,duration:item.heart?12+Math.random()*14:22+Math.random()*12,
+    x:Math.random(),phase:Math.random()*Math.PI*2,sway:reduce?0:6+Math.random()*14,
+    frequency:.35+Math.random()*.25,
+    scale:item.heart?.5+Math.random()*.65:.83+Math.random()*.25,
+    angle:item.photo?(Math.random()-.5)*12:0
   };
 }
 function startRain(){
@@ -281,7 +289,7 @@ function startRain(){
     const j=Math.floor(Math.random()*(i+1));
     [photoOrder[i],photoOrder[j]]=[photoOrder[j],photoOrder[i]];
   }
-  const spacing=space.clientWidth<600?3.8:2.3;
+  const spacing=space.clientWidth<600?5:3.4;
   photoOrder.forEach((item,index)=>resetDrop(item,index*spacing+Math.random()*1.2));
   items.filter(item=>!item.photo).forEach(item=>resetDrop(item,item.heart?Math.random()*22:5+item.index*6+Math.random()*4));
 }
