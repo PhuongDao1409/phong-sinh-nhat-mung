@@ -53,10 +53,15 @@ hedgehog.onclick=()=>{
 };
 window.addEventListener('resize',()=>{if(current==='chase')positionHedgehog()});
 
-// An original, quiet music-box melody; generated locally, with no remote audio dependency.
+// Happy Birthday, played softly as a music box without a remote audio dependency.
 let musicContext=null,musicGain=null,musicTimer=0,musicOn=false,nextNote=0,noteIndex=0;
-const melody=[72,null,76,79,76,null,74,72,69,null,72,76,74,null,71,null,
-  67,null,71,74,76,null,74,72,69,null,67,71,72,null,null,null];
+const melody=[
+  [67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],
+  [67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],
+  [67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,1],
+  [77,.75],[77,.25],[76,1],[72,1],[74,1],[72,2],[null,3]
+];
+const birthdayChords={2:[48,55,60],8:[43,55,59],14:[48,55,60],18:[41,53,57],21:[41,53,57],23:[43,55,59],24:[48,55,60]};
 function musicTone(midi,time,length,volume){
   const osc=musicContext.createOscillator(),gain=musicContext.createGain();
   osc.type='sine';osc.frequency.value=440*Math.pow(2,(midi-69)/12);
@@ -71,12 +76,10 @@ function scheduleMusic(){
   if(nextNote<musicContext.currentTime)nextNote=musicContext.currentTime+.05;
   while(nextNote<musicContext.currentTime+.7){
     const n=noteIndex%melody.length;
-    if(melody[n]!==null)musicTone(melody[n],nextNote,1.6,.16);
-    if(n%8===0){
-      const chord=[[48,55,60],[45,52,57],[41,48,53],[43,50,55]][Math.floor(n/8)];
-      chord.forEach((note,i)=>musicTone(note,nextNote+i*.13,3.5,.065));
-    }
-    noteIndex++;nextNote+=.38;
+    const [note,beats]=melody[n];
+    if(note!==null)musicTone(note,nextNote,Math.max(1.25,beats*.68+.5),.16);
+    if(birthdayChords[n])birthdayChords[n].forEach((pitch,i)=>musicTone(pitch,nextNote+i*.11,2.8,.05));
+    noteIndex++;nextNote+=beats*.68;
   }
 }
 function setMusicButton(){
