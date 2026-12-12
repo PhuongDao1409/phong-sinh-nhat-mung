@@ -37,7 +37,7 @@ dialog{width:min(92vw,730px);max-height:88svh;color:inherit}dialog::backdrop{bac
 .catch-hedgehog:disabled{cursor:default}
 @keyframes hedgehog-idle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
 @keyframes hedgehog-run{from{transform:translateY(-6px) rotate(-7deg)}to{transform:translateY(2px) rotate(7deg)}}
-.album #space{z-index:1}.album.is-opening::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,#ffe0da66,transparent 65%);animation:gift-glow 1.7s ease-out both}
+.album.scene{animation:none}.album #space{z-index:1}.album .orbit{will-change:transform,opacity;backface-visibility:hidden}
 @keyframes gift-glow{0%{opacity:0;transform:scale(.25)}25%{opacity:.8}100%{opacity:0;transform:scale(1.4)}}
 .card-music{position:fixed;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));z-index:900;width:44px;height:44px;padding:0;border:1px solid #ffdae066;border-radius:50%;background:#6f2543b3;backdrop-filter:blur(10px);color:#fff0ed;font-size:22px;box-shadow:0 4px 16px #300b2726}
 @media(prefers-reduced-motion:reduce){.catch-hedgehog{transition:none}}

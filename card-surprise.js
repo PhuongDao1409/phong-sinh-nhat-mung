@@ -22,6 +22,7 @@ $('gift').onclick=()=>{
   hedgehog.classList.remove('is-running','is-caught');
   $('hedgehog-says').textContent=chaseLines[0];
   scene('chase','catch-hedgehog');
+  prepareAlbumAssets();
   positionHedgehog();
 };
 hedgehog.onclick=()=>{
@@ -31,14 +32,7 @@ hedgehog.onclick=()=>{
     const r=hedgehog.querySelector('img').getBoundingClientRect();
     const origin={x:r.left+r.width/2,y:r.top+r.height/2};
     beginMusic();
-    scene('album','space');
-    const area=space.getBoundingClientRect();
-    burstOrigin={x:origin.x-area.left,y:origin.y-area.top};
-    $('album').classList.add('is-opening');
-    cancelAnimationFrame(frame);
-    start=performance.now();
-    render(start);
-    setTimeout(()=>{$('album').classList.remove('is-opening')},1900);
+    openAlbumBurst(origin);
     return;
   }
   $('hedgehog-says').textContent=chaseLines[catches];

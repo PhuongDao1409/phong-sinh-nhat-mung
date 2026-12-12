@@ -80,6 +80,7 @@ function paragraph(value,index){
   return p;
 }
 function readLetter(){
+  prepareAlbumAssets();
   scene('letter',letterReady?'gift':'skip');
   if(letterReady)return;
   if(reduce||!lines.length){finishLetter();return}
@@ -203,7 +204,9 @@ const extraMemories=[
   }
 ];
 const memories=[...birthday.photos,...birthday.wallPhotos,...extraMemories];
-let yaw=0,pitch=0,drag=null,ignoreUntil=0,frame=0,start=0,burstOrigin=null;
+let yaw=0,pitch=0,drag=null,ignoreUntil=0,frame=0,start=0;
+let albumAssetsReady=null,albumLayout=null,burstInProgress=false;
+const albumImages=[];
 function addItem(content,index,photo){
   const wrap=document.createElement('div');
   wrap.className='orbit';
@@ -217,10 +220,13 @@ memories.forEach((photo,index)=>{
   button.type='button';
   button.setAttribute('aria-label','Mở ảnh '+(index+1));
   img.src=photo.src;
+  img.decoding='async';
   img.alt=photo.alt;
   img.draggable=false;
+  albumImages.push(img);
   button.append(img);
   button.onclick=event=>{
+    if(burstInProgress)return;
     if(event.detail&&performance.now()<ignoreUntil)return;
     $('memory-image').src=photo.src;
     $('memory-image').alt=photo.alt;
@@ -253,36 +259,84 @@ for(let index=0;index<36;index++){
   addItem(heart,index,false);
   items[items.length-1].heart=true;
 }
-function render(now){
-  if(current!=='album')return;
+function prepareAlbumAssets(){
+  if(albumAssetsReady)return albumAssetsReady;
+  let index=0;
+  async function decodeNext(){
+    while(index<albumImages.length){
+      const img=albumImages[index++];
+      if(typeof img.decode==='function')try{await img.decode()}catch{}
+    }
+  }
+  albumAssetsReady=Promise.allSettled([decodeNext(),decodeNext()]);
+  return albumAssetsReady;
+}
+function updateAlbumLayout(){
   const w=space.clientWidth,h=space.clientHeight;
-  const t=reduce?0:(now-start)/1000;
-  const spread=Math.min(w*.39,h*.7,520);
-  const depth=Math.min(w*.24,190);
-  const f=Math.max(w*.8,360);
   const photoSize=w<600?Math.min(110,Math.max(86,w*.24)):Math.min(160,Math.max(124,w*.125));
   space.style.setProperty('--photo-size',photoSize+'px');
   space.style.setProperty('--wish-size',Math.min(20,Math.max(14,w*.018))+'px');
-  for(const {wrap,index,photo,heart} of items){
-    const count=photo?memories.length:heart?36:wishes.length;
-    const a=index*2.39996+yaw+(photo?.2:heart?2.4:1.2)+t*.06;
-    const z=Math.cos(a)*depth;
-    const band=reduce?((index*37)%89)/100+.05:((index/count+(photo?0:heart?.37:.052)+t/(photo?24:heart?32:29))%1);
-    const scale=(heart?.7:1)/(1-z/f);
-    const x=w/2+Math.sin(a)*spread*scale;
-    const y=h*(.05+band*.90)-z*Math.sin(pitch);
-    wrap.style.visibility='visible';
-    wrap.style.zIndex=String(Math.round(250+z)+(photo?10:heart?-40:-20));
-    const progress=reduce||!burstOrigin?1:Math.max(0,Math.min(1,(now-start-index*14)/1450));
-    const opening=1-Math.pow(1-progress,3);
-    const px=burstOrigin?burstOrigin.x+(x-burstOrigin.x)*opening:x;
-    const py=burstOrigin?burstOrigin.y+(y-burstOrigin.y)*opening:y;
-    const opacity=reduce?1:Math.max(.08,Math.min(heart?.5:1,band*11,(1-band)*11));
-    wrap.style.opacity=String(opacity*Math.min(1,progress*4));
-    wrap.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%) scale('+(scale*(.08+.92*opening))+') rotate('+((1-opening)*(index%2?18:-18))+'deg)';
-  }
+  albumLayout={w,h,spread:Math.min(w*.39,h*.7,520),depth:Math.min(w*.24,190),f:Math.max(w*.8,360)};
+}
+function albumPose(item,t){
+  const {index,photo,heart}=item,{w,h,spread,depth,f}=albumLayout;
+  const count=photo?memories.length:heart?36:wishes.length;
+  const a=index*2.39996+yaw+(photo?.2:heart?2.4:1.2)+t*.06;
+  const z=Math.cos(a)*depth;
+  const band=reduce?((index*37)%89)/100+.05:((index/count+(photo?0:heart?.37:.052)+t/(photo?24:heart?32:29))%1);
+  const scale=(heart?.7:1)/(1-z/f);
+  const x=w/2+Math.sin(a)*spread*scale,y=h*(.05+band*.90)-z*Math.sin(pitch);
+  return{
+    transform:'translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) translate(-50%,-50%) scale('+scale.toFixed(4)+')',
+    opacity:reduce?1:Math.max(.08,Math.min(heart?.5:1,band*11,(1-band)*11)),
+    z:Math.round(250+z)+(photo?10:heart?-40:-20)
+  };
+}
+function applyAlbumPose(item,pose){
+  item.wrap.style.transform=pose.transform;
+  if(item.lastOpacity!==pose.opacity){item.wrap.style.opacity=String(pose.opacity);item.lastOpacity=pose.opacity}
+  if(item.lastZ!==pose.z){item.wrap.style.zIndex=String(pose.z);item.lastZ=pose.z}
+}
+function render(now){
+  if(current!=='album'||burstInProgress)return;
+  if(!albumLayout)updateAlbumLayout();
+  const t=reduce?0:(now-start)/1000;
+  for(const item of items)applyAlbumPose(item,albumPose(item,t));
   frame=requestAnimationFrame(render);
 }
+async function openAlbumBurst(origin){
+  if(burstInProgress)return;
+  burstInProgress=true;
+  cancelAnimationFrame(frame);
+  // Decoding starts during the letter; a slow image must not block the reveal indefinitely.
+  await Promise.race([prepareAlbumAssets(),new Promise(resolve=>setTimeout(resolve,400))]);
+  scene('album','space');
+  updateAlbumLayout();
+  const area=space.getBoundingClientRect();
+  const from='translate3d('+(origin.x-area.left).toFixed(2)+'px,'+(origin.y-area.top).toFixed(2)+'px,0) translate(-50%,-50%) scale(.12)';
+  const animations=[],poses=[];
+  for(const item of items){
+    const pose=albumPose(item,0);
+    applyAlbumPose(item,pose);
+    poses.push({item,pose});
+  }
+  for(const {item,pose} of poses){
+    if(!reduce&&typeof item.wrap.animate==='function'){
+      const animation=item.wrap.animate([
+        {transform:from,opacity:0},
+        {transform:pose.transform,opacity:pose.opacity}
+      ],{duration:1550-item.index*8,delay:item.index*8,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
+      animations.push(animation.finished);
+    }
+  }
+  await Promise.allSettled(animations);
+  burstInProgress=false;
+  if(current!=='album')return;
+  // The orbit starts at the exact pose where the compositor animation ended.
+  start=performance.now();
+  render(start);
+}
+window.addEventListener('resize',()=>{if(current==='album')updateAlbumLayout()});
 $('gift').onclick=()=>{
   scene('album','space');
   cancelAnimationFrame(frame);
@@ -290,6 +344,7 @@ $('gift').onclick=()=>{
   render(start);
 };
 space.addEventListener('pointerdown',event=>{
+  if(burstInProgress)return;
   if(!event.isPrimary||event.button!==0)return;
   drag={id:event.pointerId,x:event.clientX,y:event.clientY,yaw,pitch,moved:false};
 });
@@ -308,6 +363,7 @@ function stop(event){
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture','pointerleave'])space.addEventListener(event,stop);
 space.addEventListener('keydown',event=>{
+  if(burstInProgress)return;
   if(event.target!==space)return;
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
     event.preventDefault();
