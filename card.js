@@ -43,19 +43,36 @@ $('next').onclick=()=>{
 const peach=birthday.wallPhotos[0]||birthday.photos[0];
 $('portrait').src=peach.src;
 $('portrait').alt=peach.alt;
-$('letter-title').textContent=birthday.letter.title;
+const cardLetter={
+  title:'Gửi em bé yêu của anh! ❤️',
+  paragraphs:[
+    'Vậy là anh lại có thêm một ngày thật đặc biệt để yêu thương và dành những điều tốt đẹp nhất cho em rồi.',
+    'Nhìn lại khoảng thời gian hai đứa bên nhau, anh thấy mình đã có thật nhiều kỷ niệm đẹp. Từ những buổi hẹn hò, những chuyến đi chơi, những lần chụp ảnh cùng nhau, cho đến những cuộc gọi mỗi tối với đủ trò ngốc nghếch của hai đứa. Có những khoảnh khắc tưởng chừng rất bình thường, nhưng đối với anh lại đáng yêu và đáng nhớ vô cùng.',
+    'Chúng mình cũng đã trải qua những ngày không mấy vui vẻ, có những lúc tưởng chừng chẳng thể bước tiếp cùng nhau. Nhưng thật vui vì đến hôm nay, anh vẫn được gọi em là em bé của anh, vẫn được yêu em và cùng em đón tuổi mới.',
+    'Bước sang tuổi mới, anh mong em bé của anh luôn xinh đẹp, vui vẻ, khỏe mạnh và đạt được những điều mà em mong muốn. Cứ tự tin làm những điều em thích, sống thật hạnh phúc và luôn giữ nụ cười đáng yêu ấy nhé.',
+    'Còn về hai đứa mình, anh mong chúng mình sẽ yêu nhau bằng một tình yêu bình yên hơn, trưởng thành hơn, biết lắng nghe, thấu hiểu và trân trọng nhau nhiều hơn. Anh muốn cùng em đi thêm thật nhiều nơi, lưu giữ thêm thật nhiều bức ảnh và tạo nên thật nhiều kỷ niệm đẹp nữa.',
+    'Cảm ơn em vì đã xuất hiện trong cuộc sống của anh, vì đã cho anh những kỷ niệm đẹp và vì hôm nay chúng mình vẫn có nhau.',
+    'Chúc mừng sinh nhật em bé yêu của anh!',
+    'Mong rằng không chỉ sinh nhật năm nay, mà thật nhiều sinh nhật sau này, anh vẫn sẽ là người được chuẩn bị những bất ngờ nhỏ nhỏ và nói lời chúc mừng sinh nhật đến em.',
+    'Yêu em bé nhiều nhiều, thương em bé thật nhiềuuu! ❤️',
+    '(À mà em chỉ được yêu mình anh thuiii đấy, anh cũng chỉ yêu mình em thuiii! 🤭💕)'
+  ]
+};
+$('letter-title').textContent=cardLetter.title;
 $('signature').src=birthday.letter.signatureImage;
 const lines=cardLetter.paragraphs;
 function finishLetter(){
   clearTimeout(typing);
   letterReady=true;
-  $('words').replaceChildren(...lines.map(value=>paragraph(value)));
+  $('words').replaceChildren(...lines.map((value,index)=>paragraph(value,index)));
   $('signature').hidden=false;
   $('skip').hidden=true;
   $('gift').hidden=false;
 }
-function paragraph(value){
+function paragraph(value,index){
   const p=document.createElement('p');
+  if(index===6)p.style.fontWeight='700';
+  if(index===9)p.style.fontStyle='italic';
   p.textContent=value;
   return p;
 }
@@ -65,7 +82,7 @@ function readLetter(){
   if(reduce||!lines.length){finishLetter();return}
   const splitter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('vi',{granularity:'grapheme'}):null;
   const letters=lines.map(value=>splitter?Array.from(splitter.segment(value),item=>item.segment):Array.from(value));
-  const nodes=lines.map(()=>paragraph(''));
+  const nodes=lines.map((_,index)=>paragraph('',index));
   $('words').replaceChildren(...nodes);
   let row=0,col=0;
   function step(){
