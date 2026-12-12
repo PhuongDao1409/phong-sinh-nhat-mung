@@ -88,19 +88,19 @@ const wishes=['Chúc em tuổi mới bình an','Cảm ơn em vì những kỉ ni
 const extraMemories=[
   {
     "src": "assets/thiep/anh-09.jpg",
-    "title": "Hai đứa call video",
+    "title": "",
     "alt": "Hai đứa call video",
     "text": "Hai đứa ngốc nghếch, cứ gặp nhau là lại bày trò. Yêu cái sự ngốc nghếch này ghê!"
   },
   {
     "src": "assets/thiep/anh-10.jpg",
-    "title": "Bé yêu nháy mắt",
+    "title": "",
     "alt": "Bé yêu nháy mắt",
     "text": "Em bé nhà ai mà đáng yêu thế nhờ? À quên, em bé nhà anhhh."
   },
   {
     "src": "assets/thiep/anh-11.jpg",
-    "title": "Cô bé đeo kính",
+    "title": "",
     "alt": "Cô bé đeo kính",
     "text": "Xinh thế này thì bảo sao anh cứ mê em mãi thôiii."
   },
@@ -118,55 +118,55 @@ const extraMemories=[
   },
   {
     "src": "assets/thiep/anh-14.jpg",
-    "title": "Cận mặt em",
+    "title": "",
     "alt": "Cận mặt em",
     "text": "Chẳng hiểu sao nhìn em bao nhiêu lần rồi mà anh vẫn thấy rung động."
   },
   {
     "src": "assets/thiep/anh-15.jpg",
-    "title": "Em trên sân khấu",
+    "title": "",
     "alt": "Em trên sân khấu",
     "text": "Cứ tự tin tỏa sáng và làm những điều em thích nhé. Anh luôn tự hào về em."
   },
   {
     "src": "assets/thiep/anh-16.jpg",
-    "title": "Hai đứa đội mũ đôi",
+    "title": "",
     "alt": "Hai đứa đội mũ đôi",
     "text": "Hai đứa mình cũng đẹp đôi phết đấy chứ, bé yêu nhỉ?"
   },
   {
     "src": "assets/thiep/anh-17.jpg",
-    "title": "Hai đứa ngồi bên nhau",
+    "title": "",
     "alt": "Hai đứa ngồi bên nhau",
     "text": "Em nhìn vào máy ảnh, còn anh thì mải nhìn người anh yêu."
   },
   {
     "src": "assets/thiep/anh-18.jpg",
-    "title": "Em chơi thú nhún",
+    "title": "",
     "alt": "Em chơi thú nhún",
     "text": "Thêm tuổi mới rồi nhưng cứ làm em bé đáng yêu như thế này cũng được nhá."
   },
   {
     "src": "assets/thiep/anh-19.jpg",
-    "title": "Call video trước khi ngủ",
+    "title": "",
     "alt": "Call video trước khi ngủ",
     "text": "Anh thích những buổi tối bình thường như thế, được nhìn em, nghe giọng em rồi chúc em ngủ ngon."
   },
   {
     "src": "assets/thiep/anh-20.jpg",
-    "title": "Anh cầm bó hoa",
+    "title": "",
     "alt": "Anh cầm bó hoa",
     "text": "Hoa dành cho em, còn tình yêu và những điều dịu dàng nhất anh cũng muốn dành cho em."
   },
   {
     "src": "assets/thiep/anh-21.jpg",
-    "title": "Em đeo kính gọng vàng",
+    "title": "",
     "alt": "Em đeo kính gọng vàng",
     "text": "Càng ngắm càng xinh, càng nhìn càng mê, càng yêu lại càng thương."
   },
   {
     "src": "assets/thiep/anh-22.jpg",
-    "title": "Em đứng trong bếp",
+    "title": "",
     "alt": "Em đứng trong bếp",
     "text": "Anh mong sau này hai đứa sẽ có thật nhiều khoảnh khắc bình dị như thế. Cùng nấu ăn, cùng chăm sóc nhau và cứ thế bình yên mà yêu nhau. ❤️"
   }
