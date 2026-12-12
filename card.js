@@ -106,13 +106,13 @@ const extraMemories=[
   },
   {
     "src": "assets/thiep/anh-12.jpg",
-    "title": "Em bé giấu mặt",
+    "title": "",
     "alt": "Em bé giấu mặt",
     "text": "Một cục đáng yêu biết giận dỗi, biết làm nũng và biết khiến anh thương thật nhiều."
   },
   {
     "src": "assets/thiep/anh-13.jpg",
-    "title": "Hai tay ôm má",
+    "title": "",
     "alt": "Hai tay ôm má",
     "text": "Chiếc em bé mà anh chỉ muốn ôm vào lòng rồi thơm cho một cái."
   },
@@ -195,6 +195,15 @@ memories.forEach((photo,index)=>{
     $('memory-image').alt=photo.alt;
     $('memory-title').textContent=photo.title;
     $('memory-text').textContent=photo.text;
+    const heading=$('memory-title');
+    heading.hidden=!photo.title;
+    if(photo.title){
+      dialog.setAttribute('aria-labelledby','memory-title');
+      dialog.removeAttribute('aria-label');
+    }else{
+      dialog.removeAttribute('aria-labelledby');
+      dialog.setAttribute('aria-label',photo.alt);
+    }
     dialog.showModal();
   };
   addItem(button,index,true);
