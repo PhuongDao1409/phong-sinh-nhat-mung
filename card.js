@@ -88,87 +88,87 @@ const wishes=['Chúc em tuổi mới bình an','Cảm ơn em vì những kỉ ni
 const extraMemories=[
   {
     "src": "assets/thiep/anh-09.jpg",
-    "title": "Ảnh 09",
-    "alt": "Ảnh kỷ niệm 09",
-    "text": ""
+    "title": "Hai đứa call video",
+    "alt": "Hai đứa call video",
+    "text": "Hai đứa ngốc nghếch, cứ gặp nhau là lại bày trò. Yêu cái sự ngốc nghếch này ghê!"
   },
   {
     "src": "assets/thiep/anh-10.jpg",
-    "title": "Ảnh 10",
-    "alt": "Ảnh kỷ niệm 10",
-    "text": ""
+    "title": "Bé yêu nháy mắt",
+    "alt": "Bé yêu nháy mắt",
+    "text": "Em bé nhà ai mà đáng yêu thế nhờ? À quên, em bé nhà anhhh."
   },
   {
     "src": "assets/thiep/anh-11.jpg",
-    "title": "Ảnh 11",
-    "alt": "Ảnh kỷ niệm 11",
-    "text": ""
+    "title": "Cô bé đeo kính",
+    "alt": "Cô bé đeo kính",
+    "text": "Xinh thế này thì bảo sao anh cứ mê em mãi thôiii."
   },
   {
     "src": "assets/thiep/anh-12.jpg",
-    "title": "Ảnh 12",
-    "alt": "Ảnh kỷ niệm 12",
-    "text": ""
+    "title": "Em bé giấu mặt",
+    "alt": "Em bé giấu mặt",
+    "text": "Một cục đáng yêu biết giận dỗi, biết làm nũng và biết khiến anh thương thật nhiều."
   },
   {
     "src": "assets/thiep/anh-13.jpg",
-    "title": "Ảnh 13",
-    "alt": "Ảnh kỷ niệm 13",
-    "text": ""
+    "title": "Hai tay ôm má",
+    "alt": "Hai tay ôm má",
+    "text": "Chiếc em bé mà anh chỉ muốn ôm vào lòng rồi thơm cho một cái."
   },
   {
     "src": "assets/thiep/anh-14.jpg",
-    "title": "Ảnh 14",
-    "alt": "Ảnh kỷ niệm 14",
-    "text": ""
+    "title": "Cận mặt em",
+    "alt": "Cận mặt em",
+    "text": "Chẳng hiểu sao nhìn em bao nhiêu lần rồi mà anh vẫn thấy rung động."
   },
   {
     "src": "assets/thiep/anh-15.jpg",
-    "title": "Ảnh 15",
-    "alt": "Ảnh kỷ niệm 15",
-    "text": ""
+    "title": "Em trên sân khấu",
+    "alt": "Em trên sân khấu",
+    "text": "Cứ tự tin tỏa sáng và làm những điều em thích nhé. Anh luôn tự hào về em."
   },
   {
     "src": "assets/thiep/anh-16.jpg",
-    "title": "Ảnh 16",
-    "alt": "Ảnh kỷ niệm 16",
-    "text": ""
+    "title": "Hai đứa đội mũ đôi",
+    "alt": "Hai đứa đội mũ đôi",
+    "text": "Hai đứa mình cũng đẹp đôi phết đấy chứ, bé yêu nhỉ?"
   },
   {
     "src": "assets/thiep/anh-17.jpg",
-    "title": "Ảnh 17",
-    "alt": "Ảnh kỷ niệm 17",
-    "text": ""
+    "title": "Hai đứa ngồi bên nhau",
+    "alt": "Hai đứa ngồi bên nhau",
+    "text": "Em nhìn vào máy ảnh, còn anh thì mải nhìn người anh yêu."
   },
   {
     "src": "assets/thiep/anh-18.jpg",
-    "title": "Ảnh 18",
-    "alt": "Ảnh kỷ niệm 18",
-    "text": ""
+    "title": "Em chơi thú nhún",
+    "alt": "Em chơi thú nhún",
+    "text": "Thêm tuổi mới rồi nhưng cứ làm em bé đáng yêu như thế này cũng được nhá."
   },
   {
     "src": "assets/thiep/anh-19.jpg",
-    "title": "Ảnh 19",
-    "alt": "Ảnh kỷ niệm 19",
-    "text": ""
+    "title": "Call video trước khi ngủ",
+    "alt": "Call video trước khi ngủ",
+    "text": "Anh thích những buổi tối bình thường như thế, được nhìn em, nghe giọng em rồi chúc em ngủ ngon."
   },
   {
     "src": "assets/thiep/anh-20.jpg",
-    "title": "Ảnh 20",
-    "alt": "Ảnh kỷ niệm 20",
-    "text": ""
+    "title": "Anh cầm bó hoa",
+    "alt": "Anh cầm bó hoa",
+    "text": "Hoa dành cho em, còn tình yêu và những điều dịu dàng nhất anh cũng muốn dành cho em."
   },
   {
     "src": "assets/thiep/anh-21.jpg",
-    "title": "Ảnh 21",
-    "alt": "Ảnh kỷ niệm 21",
-    "text": ""
+    "title": "Em đeo kính gọng vàng",
+    "alt": "Em đeo kính gọng vàng",
+    "text": "Càng ngắm càng xinh, càng nhìn càng mê, càng yêu lại càng thương."
   },
   {
     "src": "assets/thiep/anh-22.jpg",
-    "title": "Ảnh 22",
-    "alt": "Ảnh kỷ niệm 22",
-    "text": ""
+    "title": "Em đứng trong bếp",
+    "alt": "Em đứng trong bếp",
+    "text": "Anh mong sau này hai đứa sẽ có thật nhiều khoảnh khắc bình dị như thế. Cùng nấu ăn, cùng chăm sóc nhau và cứ thế bình yên mà yêu nhau. ❤️"
   }
 ];
 const memories=[...birthday.photos,...birthday.wallPhotos,...extraMemories];
