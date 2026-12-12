@@ -103,7 +103,18 @@ $('skip').onclick=finishLetter;
 $('back').onclick=readLetter;
 
 const dialog=$('memory'),space=$('space'),items=[];
-const wishes=['Chúc em tuổi mới bình an','Cảm ơn em vì những kỉ niệm','Mong em luôn vui vẻ','Happy Birthday, Nguyễn Mừng','Một nhành tulip dành cho em'];
+const wishes=[
+  'Chúc em tuổi mới bình an',
+  'Cảm ơn em vì những kỉ niệm',
+  'Mong em luôn vui vẻ',
+  'Happy Birthday, Nguyễn Mừng',
+  'Một nhành tulip dành cho em',
+  'Tuổi mới, mong em cười nhiều hơn nhé',
+  'Có em, ngày bình thường cũng hóa thơ',
+  'Mong đời dịu dàng với em như anh muốn',
+  'Thương em, qua cả những ngày không nắng',
+  'Thêm một tuổi, thêm nhiều ngày bên nhau'
+];
 const extraMemories=[
   {
     "src": "assets/thiep/anh-09.jpg",
