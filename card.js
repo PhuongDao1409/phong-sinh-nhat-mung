@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Set to false when editing is finished to restore the password and opening scenes.
-const DEMO_START_AT_LETTER=true;
+const DEMO_START_AT_LETTER=false;
 const input=$('pin');
 const intro=['Hôm nay là sinh nhật của em…','Anh có một món quà nhỏ dành cho em.'];
 let current='lock',line=0,typing=0,letterReady=false;
