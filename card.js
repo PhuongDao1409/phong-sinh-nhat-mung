@@ -1,11 +1,14 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Set to false when editing is finished to restore the password and opening scenes.
+const DEMO_START_AT_LETTER=true;
 const input=$('pin');
 const intro=['Hôm nay là sinh nhật của em…','Anh có một món quà nhỏ dành cho em.'];
 let current='lock',line=0,typing=0,letterReady=false;
 function scene(id,focus){
   current=id;
+  document.body.classList.toggle('viewing-album',id==='album');
   for(const part of document.querySelectorAll('.scene'))part.hidden=part.id!==id;
   window.scrollTo(0,0);
   if(focus)$(focus).focus({preventScroll:true});
@@ -230,25 +233,31 @@ wishes.forEach((wish,index)=>{
   span.textContent=wish;
   addItem(span,index,false);
 });
+for(let index=0;index<36;index++){
+  const heart=document.createElement('span');
+  heart.className='rain-heart';
+  heart.textContent='♥';
+  heart.setAttribute('aria-hidden','true');
+  addItem(heart,index,false);
+  items[items.length-1].heart=true;
+}
 function render(now){
   if(current!=='album')return;
   const w=space.clientWidth,h=space.clientHeight;
   const t=reduce?0:(now-start)/1000;
-  const spread=Math.min(w*.39,h*.7,390);
-  const depth=Math.min(w*.24,190);
-  const f=Math.max(w*.8,360);
-  space.style.setProperty('--photo-size',Math.min(104,Math.max(56,w*.16))+'px');
-  space.style.setProperty('--wish-size',Math.min(27,Math.max(15,w*.033))+'px');
-  for(const {wrap,index,photo} of items){
-    const a=index*2.39996+yaw+(photo?.2:1.2)+t*.06;
-    const z=Math.cos(a)*depth;
-    const band=reduce?((index*37)%89)/100+.05:((index/(photo?memories.length:wishes.length)+(photo?0:.052)+t/(photo?24:29))%1);
-    const scale=1/(1-z/f);
-    const x=w/2+Math.sin(a)*spread*scale;
-    const y=h*(.05+band*.90)-z*Math.sin(pitch);
-    wrap.style.zIndex=String(Math.round(250+z)+(photo?10:-20));
-    wrap.style.opacity=reduce?'1':String(Math.max(.08,Math.min(1,band*11,(1-band)*11)));
-    wrap.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+scale+')';
+  space.style.setProperty('--photo-size',Math.min(112,Math.max(64,w*.11))+'px');
+  space.style.setProperty('--wish-size',Math.min(22,Math.max(15,w*.02))+'px');
+  for(const {wrap,index,photo,heart} of items){
+    const seed=index+(heart?53:photo?0:31);
+    const duration=(photo?32:heart?22:39)+(seed%7)*1.7;
+    const band=((seed*.381966+(photo?0:.17)+t/duration+pitch*.15)%1+1)%1;
+    const lane=((seed*.618034+yaw*.06)%1+1)%1;
+    const scale=heart?.65+(seed%4)*.16:.78+(seed%5)*.065;
+    const x=55+lane*Math.max(1,w-110)+Math.sin(t*.45+seed)* (reduce?0:8);
+    const y=-95+band*(h+190);
+    wrap.style.zIndex=heart?'0':photo?'2':'1';
+    wrap.style.opacity=String(Math.min(heart?.55:1,band*9,(1-band)*9));
+    wrap.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+scale+') rotate('+(photo?Math.sin(seed)*5:0)+'deg)';
   }
   frame=requestAnimationFrame(render);
 }
@@ -284,3 +293,4 @@ space.addEventListener('keydown',event=>{
   }
 });
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+if(DEMO_START_AT_LETTER)readLetter();
