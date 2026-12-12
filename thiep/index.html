@@ -6,31 +6,72 @@
 <meta name="theme-color" content="#671c34">
 <title>Thiệp sinh nhật của Mừng</title>
 <link rel="stylesheet" href="card.css?v=6">
+<link rel="stylesheet" href="card-opening.css?v=1">
 <script src="birthday.js?v=9" defer></script>
 <script src="card.js?v=16" defer></script>
 <script src="card-surprise.js?v=3" defer></script>
+<script src="card-opening.js?v=1" defer></script>
 </head>
-<body>
+<body class="viewing-opening">
+<div id="opening-dust" aria-hidden="true"></div>
 <main class="stage">
-  <section id="lock" class="scene sheet split">
-    <figure><img src="assets/nhim-tulip.svg" alt="Nhím ôm tulip" width="420" height="420"></figure>
+  <section id="lock" class="scene gate">
     <form id="unlock">
+      <span class="gate-seal" aria-hidden="true">♡</span>
+      <p class="opening-eyebrow">MỘT NGÀY THẬT ĐẶC BIỆT</p>
       <h1>Gửi Mừng.</h1>
-      <label for="pin">Nhập ngày sinh của em</label>
-      <input id="pin" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Ngày · Tháng · Năm" required>
+      <label for="pin">Ngày em đến với thế giới này</label>
+      <div class="date-entry">
+        <div id="date-slots" aria-hidden="true"></div>
+        <input id="pin" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" aria-describedby="date-hint" required>
+      </div>
+      <p id="date-hint" class="date-hint">NGÀY · THÁNG · NĂM</p>
       <div id="keys" class="keys" aria-label="Bàn phím số"></div>
       <p id="error" role="status"></p>
-      <button class="action" type="submit">Mở thiệp</button>
+      <button class="action gate-open" type="submit">Mở điều bất ngờ <span aria-hidden="true">↗</span></button>
     </form>
   </section>
   <section id="intro" class="scene center" hidden>
     <h2 id="line"></h2>
-    <button id="next" class="action">Chạm để tiếp tục</button>
+    <button id="next" class="opening-next">Chạm để tiếp tục <span aria-hidden="true">↗</span></button>
   </section>
   <section id="cake" class="scene center" hidden>
-    <h2>Happy Birthday, Mừng.</h2>
-    <div class="cake" aria-hidden="true"><span>19</span><i></i><b></b></div>
-    <button id="read" class="action">Mở thư</button>
+    <p class="opening-eyebrow">14 · 12 · MỘT NGÀY CỦA EM</p>
+    <h2>Happy Birthday,<br><span>Nguyễn Mừng.</span></h2>
+    <div class="birthday-cake">
+      <svg class="cake-art" viewBox="0 0 440 360" aria-hidden="true">
+        <defs>
+          <linearGradient id="icing" x2="0" y2="1"><stop stop-color="#fff9ea"/><stop offset="1" stop-color="#dec0aa"/></linearGradient>
+          <linearGradient id="cream" x2="1" y2=".15"><stop stop-color="#e8d1b8"/><stop offset=".45" stop-color="#fff4e3"/><stop offset="1" stop-color="#d3ab98"/></linearGradient>
+          <linearGradient id="rose-cake" x2="1"><stop stop-color="#a23c58"/><stop offset=".45" stop-color="#d77e8e"/><stop offset="1" stop-color="#8a2b49"/></linearGradient>
+          <radialGradient id="plate"><stop stop-color="#ffe7cb"/><stop offset="1" stop-color="#b98268"/></radialGradient>
+          <g id="berry"><path d="M-9 0 Q-14 12 0 23 Q14 12 9 0Z" fill="#9e2947"/><path d="m-8 0 8-5 8 5-8 3Z" fill="#647252"/><path d="m-4 7 1 2m7-2-1 2m-4 4 1 2" stroke="#f4bc91" stroke-width="1.3" stroke-linecap="round"/></g>
+        </defs>
+        <ellipse cx="220" cy="320" rx="163" ry="20" fill="#2d0926" opacity=".28"/>
+        <ellipse cx="220" cy="298" rx="161" ry="25" fill="url(#plate)"/>
+        <path d="M72 281 Q220 325 368 281v9Q220 337 72 290Z" fill="#be8e72"/>
+        <path d="M87 213v66c0 34 266 34 266 0v-66Z" fill="url(#rose-cake)"/>
+        <ellipse cx="220" cy="214" rx="133" ry="30" fill="url(#icing)"/>
+        <path d="M87 213q8 14 15 2v16q8 16 16-2v-8q8 11 15-1v13q8 12 15-4v-6q8 10 15-1v10q8 12 16-4v-4q8 10 16 0v10q8 11 16-2v-5q8 9 16-1v9q8 10 16-3v-6q8 8 16-3v10q8 9 16-4v-7q8 9 16-3v7q8 8 16-5v-7q8 8 16-4v7q9 7 14-6" fill="#f6e6d2"/>
+        <path d="M121 155v54c0 28 198 28 198 0v-54Z" fill="url(#cream)"/>
+        <ellipse cx="220" cy="155" rx="99" ry="23" fill="#fff2e0"/>
+        <ellipse cx="220" cy="155" rx="85" ry="16" fill="none" stroke="#e3c4aa" stroke-width="1"/>
+        <path d="M130 187q90 29 180 0" fill="none" stroke="#c99885" stroke-width="2" opacity=".4"/>
+        <use href="#berry" transform="translate(145 150) scale(.8)"/><use href="#berry" transform="translate(295 150) scale(.8)"/>
+        <use href="#berry" transform="translate(110 207) scale(.9)"/><use href="#berry" transform="translate(330 207) scale(.9)"/>
+        <use href="#berry" transform="translate(159 230) scale(.75)"/><use href="#berry" transform="translate(281 230) scale(.75)"/>
+        <path d="M208 261c-16-18-34 5 12 25 46-20 28-43 12-25l-12 10Z" fill="#f2c5bf" opacity=".8"/>
+      </svg>
+      <div class="birthday-candles">
+        <button class="birthday-candle" type="button" aria-label="Tắt nến số 1" aria-pressed="false"><span class="candle-flame"></span><span class="candle-smoke"></span><span class="candle-digit">1</span></button>
+        <button class="birthday-candle" type="button" aria-label="Tắt nến số 9" aria-pressed="false"><span class="candle-flame"></span><span class="candle-smoke"></span><span class="candle-digit">9</span></button>
+      </div>
+    </div>
+    <p id="candle-hint" class="candle-hint" role="status">Ước một điều rồi chạm vào nến nhé.</p>
+    <button id="read" class="envelope-button" type="button" hidden disabled>
+      <span class="envelope" aria-hidden="true"><span class="envelope-paper">Gửi em… ♡</span><span class="envelope-front"></span><span class="envelope-flap"></span><span class="envelope-seal">♡</span></span>
+      <span class="envelope-caption">Có một lá thư gửi em <span aria-hidden="true">↗</span></span>
+    </button>
   </section>
   <section id="letter" class="scene sheet split" hidden>
     <figure class="letter-photo"><img id="portrait" alt=""><img class="mascot" src="assets/nhim-tulip.svg" alt=""></figure>

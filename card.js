@@ -9,6 +9,7 @@ let current='lock',line=0,typing=0,letterReady=false;
 function scene(id,focus){
   current=id;
   document.body.classList.toggle('viewing-album',id==='album'||id==='chase');
+  document.body.classList.toggle('viewing-opening',['lock','intro','cake'].includes(id));
   for(const part of document.querySelectorAll('.scene'))part.hidden=part.id!==id;
   window.scrollTo(0,0);
   if(focus)$(focus).focus({preventScroll:true});
