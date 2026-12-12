@@ -8,7 +8,7 @@ const intro=['Hôm nay là sinh nhật của em…','Anh có một món quà nh�
 let current='lock',line=0,typing=0,letterReady=false;
 function scene(id,focus){
   current=id;
-  document.body.classList.toggle('viewing-album',id==='album');
+  document.body.classList.toggle('viewing-album',id==='album'||id==='chase');
   for(const part of document.querySelectorAll('.scene'))part.hidden=part.id!==id;
   window.scrollTo(0,0);
   if(focus)$(focus).focus({preventScroll:true});
@@ -202,7 +202,7 @@ const extraMemories=[
   }
 ];
 const memories=[...birthday.photos,...birthday.wallPhotos,...extraMemories];
-let yaw=0,pitch=0,drag=null,ignoreUntil=0,frame=0,start=0;
+let yaw=0,pitch=0,drag=null,ignoreUntil=0,frame=0,start=0,burstOrigin=null;
 function addItem(content,index,photo){
   const wrap=document.createElement('div');
   wrap.className='orbit';
@@ -272,8 +272,13 @@ function render(now){
     const y=h*(.05+band*.90)-z*Math.sin(pitch);
     wrap.style.visibility='visible';
     wrap.style.zIndex=String(Math.round(250+z)+(photo?10:heart?-40:-20));
-    wrap.style.opacity=reduce?'1':String(Math.max(.08,Math.min(heart?.5:1,band*11,(1-band)*11)));
-    wrap.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+scale+')';
+    const progress=reduce||!burstOrigin?1:Math.max(0,Math.min(1,(now-start-index*14)/1450));
+    const opening=1-Math.pow(1-progress,3);
+    const px=burstOrigin?burstOrigin.x+(x-burstOrigin.x)*opening:x;
+    const py=burstOrigin?burstOrigin.y+(y-burstOrigin.y)*opening:y;
+    const opacity=reduce?1:Math.max(.08,Math.min(heart?.5:1,band*11,(1-band)*11));
+    wrap.style.opacity=String(opacity*Math.min(1,progress*4));
+    wrap.style.transform='translate3d('+px+'px,'+py+'px,0) translate(-50%,-50%) scale('+(scale*(.08+.92*opening))+') rotate('+((1-opening)*(index%2?18:-18))+'deg)';
   }
   frame=requestAnimationFrame(render);
 }

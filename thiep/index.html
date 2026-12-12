@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#671c34">
 <title>Thiệp sinh nhật của Mừng</title>
-<link rel="stylesheet" href="card.css?v=5">
+<link rel="stylesheet" href="card.css?v=6">
 <script src="birthday.js?v=9" defer></script>
-<script src="card.js?v=14" defer></script>
+<script src="card.js?v=15" defer></script>
+<script src="card-surprise.js?v=1" defer></script>
 </head>
 <body>
 <main class="stage">
@@ -41,11 +42,19 @@
       <button id="gift" class="action" hidden>Quà của em</button>
     </article>
   </section>
+  <section id="chase" class="scene chase" aria-label="Bắt Nhím để mở quà" hidden>
+    <button id="catch-hedgehog" class="catch-hedgehog" type="button">
+      <span id="hedgehog-says" class="hedgehog-says" aria-live="polite">Chạm vào nhím để có quà nè</span>
+      <img src="assets/nhim-tulip.svg" alt="Nhím ôm tulip" draggable="false">
+      <span class="hedgehog-shadow" aria-hidden="true"></span>
+    </button>
+  </section>
   <section id="album" class="scene album" hidden>
-    <div id="space" aria-label="Những bức ảnh và lời yêu thương rơi như mưa" tabindex="0"></div>
+    <div id="space" aria-label="Album kỷ niệm 3D, kéo để xoay, chạm ảnh để xem" tabindex="0"></div>
     <button id="back" class="action">Đọc lại lá thư</button>
   </section>
 </main>
+<button id="card-music" class="card-music" type="button" aria-label="Bật nhạc nền" aria-pressed="false" hidden>♫</button>
 <dialog id="memory" aria-labelledby="memory-title">
   <form method="dialog"><button class="close" aria-label="Đóng ảnh">×</button></form>
   <div class="split"><figure><img id="memory-image" alt=""></figure><article><h2 id="memory-title"></h2><p id="memory-text"></p></article></div>
