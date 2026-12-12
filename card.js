@@ -245,42 +245,42 @@ function render(now){
   if(current!=='album')return;
   const w=space.clientWidth,h=space.clientHeight;
   const t=reduce?0:(now-start)/1000;
-  const photoSize=w<600?Math.min(124,Math.max(96,w*.27)):Math.min(190,Math.max(140,w*.145));
+  const photoSize=w<600?Math.min(110,Math.max(86,w*.24)):Math.min(160,Math.max(124,w*.125));
   space.style.setProperty('--photo-size',photoSize+'px');
   space.style.setProperty('--wish-size',Math.min(20,Math.max(14,w*.018))+'px');
   for(const item of items){
     const {wrap,photo,heart,rain}=item;
-    const age=reduce?((item.index*.371+.1)%1)*rain.duration:t-rain.at;
+    const edge=photoSize*.85+30;
+    const duration=(h+edge*2)/rain.speed;
+    const age=reduce?((item.index*.371+.1)%1)*duration:t-rain.at;
     if(age<0){wrap.style.visibility='hidden';continue}
-    if(age>rain.duration){
+    if(age>duration){
       resetDrop(item,t+2+Math.random()*14);
       wrap.style.visibility='hidden';
       continue;
     }
     wrap.style.visibility='visible';
-    const band=age/rain.duration;
+    const band=age/duration;
     const lane=((rain.x+yaw*.06)%1+1)%1;
     const wave=reduce?0:Math.sin(age*rain.frequency+rain.phase);
     const margin=photo?photoSize*.6+12:30;
-    const x=margin+lane*Math.max(1,w-margin*2)+wave*rain.sway;
-    const edge=photoSize*.85+30;
+    const x=margin+lane*Math.max(1,w-margin*2)+wave*rain.sway+(reduce?0:(band-.5)*rain.drift);
     const y=-edge+band*(h+edge*2)+(reduce?0:pitch*50);
-    const tilt=rain.angle+(photo?wave*5:0);
-    const turn=photo?wave*9:0;
+    const tilt=rain.angle+(photo?wave*1.4:0);
     const scale=rain.scale*(heart&&!reduce?1+Math.sin(age*2+rain.phase)*.09:1);
     wrap.style.zIndex=heart?'0':photo?'2':'1';
     wrap.style.opacity=String(Math.min(heart?.55:1,band*14,(1-band)*10));
-    wrap.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) perspective(800px) rotateY('+turn+'deg) rotate('+tilt+'deg) scale('+scale+')';
+    wrap.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) rotate('+tilt+'deg) scale('+scale+')';
   }
   frame=requestAnimationFrame(render);
 }
 function resetDrop(item,at){
   item.rain={
-    at,duration:item.heart?12+Math.random()*14:22+Math.random()*12,
-    x:Math.random(),phase:Math.random()*Math.PI*2,sway:reduce?0:6+Math.random()*14,
-    frequency:.35+Math.random()*.25,
-    scale:item.heart?.5+Math.random()*.65:.83+Math.random()*.25,
-    angle:item.photo?(Math.random()-.5)*12:0
+    at,speed:item.heart?32+Math.random()*24:27+Math.random()*15,
+    x:Math.random(),phase:Math.random()*Math.PI*2,sway:reduce?0:2+Math.random()*4,
+    drift:(Math.random()-.5)*22,frequency:.16+Math.random()*.14,
+    scale:item.heart?.5+Math.random()*.65:.87+Math.random()*.14,
+    angle:item.photo?(Math.random()-.5)*7:0
   };
 }
 function startRain(){
@@ -289,8 +289,16 @@ function startRain(){
     const j=Math.floor(Math.random()*(i+1));
     [photoOrder[i],photoOrder[j]]=[photoOrder[j],photoOrder[i]];
   }
-  const spacing=space.clientWidth<600?5:3.4;
-  photoOrder.forEach((item,index)=>resetDrop(item,index*spacing+Math.random()*1.2));
+  const spacing=space.clientWidth<600?4.8:2.8;
+  let arrival=.2;
+  photoOrder.forEach((item,index)=>{
+    resetDrop(item,arrival);
+    if(index){
+      const previous=photoOrder[index-1].rain.x;
+      for(let attempt=0;attempt<12&&Math.abs(item.rain.x-previous)<.22;attempt++)item.rain.x=Math.random();
+    }
+    arrival+=spacing+Math.random()*2.4;
+  });
   items.filter(item=>!item.photo).forEach(item=>resetDrop(item,item.heart?Math.random()*22:5+item.index*6+Math.random()*4));
 }
 $('gift').onclick=()=>{
