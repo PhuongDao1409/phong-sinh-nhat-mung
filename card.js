@@ -85,7 +85,93 @@ $('back').onclick=readLetter;
 
 const dialog=$('memory'),space=$('space'),items=[];
 const wishes=['Chúc em tuổi mới bình an','Cảm ơn em vì những kỉ niệm','Mong em luôn vui vẻ','Happy Birthday, Nguyễn Mừng','Một nhành tulip dành cho em','147 ngày, cảm ơn em'];
-const memories=[...birthday.photos,...birthday.wallPhotos];
+const extraMemories=[
+  {
+    "src": "assets/thiep/anh-09.jpg",
+    "title": "Ảnh 09",
+    "alt": "Ảnh kỷ niệm 09",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-10.jpg",
+    "title": "Ảnh 10",
+    "alt": "Ảnh kỷ niệm 10",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-11.jpg",
+    "title": "Ảnh 11",
+    "alt": "Ảnh kỷ niệm 11",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-12.jpg",
+    "title": "Ảnh 12",
+    "alt": "Ảnh kỷ niệm 12",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-13.jpg",
+    "title": "Ảnh 13",
+    "alt": "Ảnh kỷ niệm 13",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-14.jpg",
+    "title": "Ảnh 14",
+    "alt": "Ảnh kỷ niệm 14",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-15.jpg",
+    "title": "Ảnh 15",
+    "alt": "Ảnh kỷ niệm 15",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-16.jpg",
+    "title": "Ảnh 16",
+    "alt": "Ảnh kỷ niệm 16",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-17.jpg",
+    "title": "Ảnh 17",
+    "alt": "Ảnh kỷ niệm 17",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-18.jpg",
+    "title": "Ảnh 18",
+    "alt": "Ảnh kỷ niệm 18",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-19.jpg",
+    "title": "Ảnh 19",
+    "alt": "Ảnh kỷ niệm 19",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-20.jpg",
+    "title": "Ảnh 20",
+    "alt": "Ảnh kỷ niệm 20",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-21.jpg",
+    "title": "Ảnh 21",
+    "alt": "Ảnh kỷ niệm 21",
+    "text": ""
+  },
+  {
+    "src": "assets/thiep/anh-22.jpg",
+    "title": "Ảnh 22",
+    "alt": "Ảnh kỷ niệm 22",
+    "text": ""
+  }
+];
+const memories=[...birthday.photos,...birthday.wallPhotos,...extraMemories];
 let yaw=0,pitch=0,drag=null,ignoreUntil=0,frame=0,start=0;
 function addItem(content,index,photo){
   const wrap=document.createElement('div');
@@ -131,7 +217,7 @@ function render(now){
   for(const {wrap,index,photo} of items){
     const a=index*2.39996+yaw+(photo?.2:1.2)+t*.06;
     const z=Math.cos(a)*depth;
-    const band=reduce?((index*37)%89)/100+.05:((index*.137+(photo?0:.052)+t/(photo?24:29))%1);
+    const band=reduce?((index*37)%89)/100+.05:((index/(photo?memories.length:wishes.length)+(photo?0:.052)+t/(photo?24:29))%1);
     const scale=1/(1-z/f);
     const x=w/2+Math.sin(a)*spread*scale;
     const y=h*(.05+band*.90)-z*Math.sin(pitch);
