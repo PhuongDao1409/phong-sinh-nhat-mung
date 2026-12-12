@@ -45,7 +45,7 @@ $('portrait').src=peach.src;
 $('portrait').alt=peach.alt;
 $('letter-title').textContent=birthday.letter.title;
 $('signature').src=birthday.letter.signatureImage;
-const lines=birthday.letter.paragraphs;
+const lines=cardLetter.paragraphs;
 function finishLetter(){
   clearTimeout(typing);
   letterReady=true;
@@ -62,7 +62,7 @@ function paragraph(value){
 function readLetter(){
   scene('letter',letterReady?'gift':'skip');
   if(letterReady)return;
-  if(reduce){finishLetter();return}
+  if(reduce||!lines.length){finishLetter();return}
   const splitter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('vi',{granularity:'grapheme'}):null;
   const letters=lines.map(value=>splitter?Array.from(splitter.segment(value),item=>item.segment):Array.from(value));
   const nodes=lines.map(()=>paragraph(''));
